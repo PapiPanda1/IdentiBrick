@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BrickPull</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1><span class="stud"></span>BrickPull</h1>
+    <button id="settingsBtn" class="ghost" aria-label="Settings">Settings</button>
+  </header>
+
+  <main>
+    <section class="card" id="inputCard">
+      <h2>1. Pick a LEGO instruction PDF</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden />
+        <span id="dropText">Tap to choose a PDF, or drop one here</span>
+      </label>
+
+      <h2>2. Set number</h2>
+      <div class="row">
+        <input id="setNum" inputmode="numeric" placeholder="e.g. 75192 (auto-detected from the PDF)" />
+        <button id="go" class="primary">Build parts list</button>
+      </div>
+      <p class="hint">No PDF? Type a set number and go. If the set isn't found, BrickPull reads element IDs and quantities from the PDF's parts pages instead.</p>
+      <p id="status" class="status" role="status"></p>
+      <progress id="bar" max="1" value="0" hidden></progress>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <div class="resultHead">
+        <div>
+          <h2 id="resTitle">Parts</h2>
+          <p id="resMeta" class="hint"></p>
+        </div>
+        <div class="exports">
+          <button data-exp="xlsx">Excel</button>
+          <button data-exp="csv">CSV</button>
+          <button data-exp="ldr">LDraw .ldr</button>
+        </div>
+      </div>
+      <input id="filter" type="search" placeholder="Filter by name, number or color" />
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th></th><th>LDraw #</th><th>Part</th><th>Color</th><th class="num">Qty</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="warn" class="warn" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label>Rebrickable API key
+        <input id="apiKey" type="password" autocomplete="off" placeholder="paste your key" />
+      </label>
+      <p class="hint">Free at rebrickable.com (Account → Settings → API). Stored only on this device.</p>
+      <label>Mecabricks link template (optional)
+        <input id="mecaTpl" placeholder="https://… use {ldraw} where the part number goes" />
+      </label>
+      <p class="hint">Leave blank to copy the LDraw number and open mecabricks.com instead.</p>
+      <label class="check"><input type="checkbox" id="incSpares" checked /> Include spare parts</label>
+      <menu><button value="cancel" class="ghost">Cancel</button><button id="saveSettings" value="ok" class="primary">Save</button></menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -18,7 +18,12 @@ You need a free Rebrickable API key (Settings in the app). It is stored only on 
 
 ## Mecabricks
 
-Mecabricks has no public API, so BrickPull can't log in or download models for you. Each row has a **Mecabricks** button that copies the LDraw number and opens mecabricks.com. If you know a search/part URL pattern, put it in Settings as a template with `{ldraw}` where the number goes and the button will open that page directly.
+Mecabricks has no public API we could find, so BrickPull can't download models for you. What it does offer is **account connection through Mecabricks' own sign-in page** (Settings → Sign in to Mecabricks):
+
+- **Windows:** opens an in-app Mecabricks window with its own saved session. Sign in once and the row buttons open pages in that signed-in window. Status is based on a stored session, not a verified login.
+- **Android:** opens a Chrome Custom Tab (your browser's sign-in). The app can't see that session, so tap "I've signed in" to mark it connected.
+
+BrickPull never sees or stores your Mecabricks password. Each row's **Mecabricks** button copies the LDraw number and opens Mecabricks; add a link template in Settings (with `{ldraw}`) if you know a part-page URL pattern.
 
 ## Develop
 

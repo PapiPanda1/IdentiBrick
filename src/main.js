@@ -1,6 +1,7 @@
 import { loadPdf, findSetCandidates, extractElements } from './pdf.js';
 import { getSetParts, getSetInfo, resolveElements } from './rebrickable.js';
 import { toCsv, toXlsx, toLdr, saveFile, mecabricksLink } from './exporters.js';
+import * as meca from './mecabricks.js';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -22,7 +23,21 @@ function loadSettings() {
   $('mecaTpl').value = store.get('mecaTpl');
   $('incSpares').checked = store.get('spares', '1') === '1';
 }
-$('settingsBtn').onclick = () => { loadSettings(); $('settings').showModal(); };
+async function refreshMeca() {
+  const s = await meca.getStatus().catch(() => ({ connected: false, detail: 'Status unavailable.' }));
+  const p = meca.platform();
+  $('mecaStatus').textContent = (s.connected ? '✓ ' : '') + s.detail;
+  $('mecaConnect').textContent = s.connected ? 'Open Mecabricks' : 'Sign in to Mecabricks';
+  $('mecaDone').hidden = p === 'desktop' || s.connected; // desktop detects the session itself
+  $('mecaOut').hidden = !s.connected;
+}
+$('mecaConnect').onclick = async () => { await meca.connect(); if (meca.platform() === 'desktop') setTimeout(refreshMeca, 1500); };
+$('mecaDone').onclick = () => { meca.markConnected(true); refreshMeca(); };
+$('mecaOut').onclick = async () => { await meca.disconnect(); refreshMeca(); };
+// On desktop, re-check when the user comes back from the sign-in window.
+window.addEventListener('focus', () => { if ($('settings').open) refreshMeca(); });
+
+$('settingsBtn').onclick = () => { loadSettings(); refreshMeca(); $('settings').showModal(); };
 $('saveSettings').onclick = () => {
   store.set('rbKey', $('apiKey').value.trim());
   store.set('mecaTpl', $('mecaTpl').value.trim());
@@ -146,9 +161,9 @@ function rowEl(r) {
 async function openMecabricks(ldraw, btn) {
   const tpl = store.get('mecaTpl');
   const link = mecabricksLink(tpl, ldraw);
-  if (link) { window.open(link, '_blank', 'noopener'); return; }
+  if (link) { await meca.openPage(link); return; }
   try { await navigator.clipboard.writeText(ldraw); btn.textContent = `Copied ${ldraw}`; setTimeout(() => (btn.textContent = 'Mecabricks'), 2500); } catch { /* clipboard blocked */ }
-  window.open('https://www.mecabricks.com', '_blank', 'noopener');
+  await meca.openPage();
 }
 
 $('filter').oninput = render;

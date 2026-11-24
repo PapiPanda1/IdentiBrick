@@ -60,6 +60,16 @@
         <input id="apiKey" type="password" autocomplete="off" placeholder="paste your key" />
       </label>
       <p class="hint">Free at rebrickable.com (Account → Settings → API). Stored only on this device.</p>
+      <div class="meca">
+        <strong>Mecabricks account</strong>
+        <p id="mecaStatus" class="hint">Checking…</p>
+        <div class="row">
+          <button type="button" id="mecaConnect">Sign in to Mecabricks</button>
+          <button type="button" id="mecaDone" hidden>I've signed in</button>
+          <button type="button" id="mecaOut" class="ghost" hidden>Disconnect</button>
+        </div>
+        <p class="hint">You sign in on Mecabricks' own page. BrickPull never sees or stores your password.</p>
+      </div>
       <label>Mecabricks link template (optional)
         <input id="mecaTpl" placeholder="https://… use {ldraw} where the part number goes" />
       </label>

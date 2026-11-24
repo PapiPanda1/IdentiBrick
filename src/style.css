@@ -53,6 +53,8 @@ td button { padding: 4px 8px; font-size: 12px; }
 dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); width: min(440px, calc(100vw - 32px)); padding: 18px; }
 dialog::backdrop { background: rgba(0,0,0,.45); }
 dialog label { display: grid; gap: 6px; margin-top: 12px; font-size: 14px; }
+.meca { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.meca .hint { margin: 4px 0 8px; }
 dialog label.check { display: flex; align-items: center; gap: 8px; }
 dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 16px 0 0; }
 @media (max-width: 560px) {
